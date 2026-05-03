@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">当前词库</text>
+      <text class="active-tag">{{activeCollectionName}}</text>
+    </view>
+    <view class="card-list">
+      <block wx:for="{{collections}}" wx:key="collectionName">
+        <view class="collection-card" bindtap="setActiveCollection" data-name="{{item.collectionName}}">
+          <view class="collection-main">
+            <text class="collection-name">{{item.displayName}}</text>
+            <text class="collection-meta">{{item.wordCount}} 词 · {{item.isPublic ? '公开' : '私有'}}</text>
+          </view>
+          <text class="collection-status {{item.isActive ? 'is-active' : ''}}">
+            {{item.isActive ? '使用中' : '切换'}}
+          </text>
+        </view>
+      </block>
+      <view wx:if="{{!collections.length && !loading}}" class="empty-text">暂无词库</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">导入新词库</text>
+    </view>
+
+    <input
+      class="input"
+      placeholder="词库名称，例如 cet4-2026"
+      value="{{importCollectionName}}"
+      bindinput="onCollectionNameInput"
+    />
+
+    <textarea
+      class="textarea"
+      placeholder="粘贴 JSON 数组或 NDJSON，每个词至少包含 word 和 meaning"
+      value="{{importText}}"
+      bindinput="onImportTextInput"
+    />
+
+    <view class="switch-row">
+      <text class="switch-label">覆盖同名词库</text>
+      <switch color="#8B5CF6" checked="{{overwrite}}" bindchange="onOverwriteChange" />
+    </view>
+
+    <button class="import-btn" loading="{{importing}}" bindtap="importCollection">导入并设为当前词库</button>
+    <text class="hint">单词数组示例: [{"word":"adventure","meaning":"冒险"}]</text>
+    <text class="hint">多词库示例: {"collections":[{"collectionName":"cet4","words":[...]}]}</text>
+  </view>
+</view>

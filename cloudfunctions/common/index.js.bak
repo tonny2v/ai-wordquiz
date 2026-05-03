@@ -1,0 +1,17 @@
+// CloudBase 初始化
+const cloud = require('wx-server-sdk')
+
+// 初始化环境
+const env = 'test-5g3bjhn08174618c'
+const db = cloud.database({
+  env
+})
+const _ = db.command
+
+// 云函数入口
+exports.main = async (event, context) => {
+  return {
+    env,
+    message: 'Word Quiz CloudBase initialized'
+  }
+}

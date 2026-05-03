@@ -1,0 +1,109 @@
+<!--pages/spelling/spelling.wxml-->
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text>‹</text>
+    </view>
+    <view class="progress-info">
+      <text class="progress-text">{{currentIndex + 1}}/{{totalCount}}</text>
+    </view>
+    <view class="score-badge">
+      <text class="score-icon">⭐</text>
+      <text class="score-text">{{score}}</text>
+    </view>
+  </view>
+
+  <!-- Progress Bar -->
+  <view class="progress-section">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / totalCount * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- Meaning Card -->
+  <view class="meaning-card-section">
+    <view class="meaning-card">
+      <text class="meaning-text">{{currentWord.meaning}}</text>
+      <view class="phonetic-row">
+        <text class="phonetic-text">{{currentWord.phonetic}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Letter Slots -->
+  <view class="slots-section">
+    <view class="slots-container">
+      <block wx:for="{{letterSlots}}" wx:key="index">
+        <view class="letter-slot {{item.letter ? 'filled' : ''}} {{showResult && !isCorrect && index < userInput.length ? 'wrong anim-shake' : ''}} {{showResult && isCorrect ? 'correct anim-bounce' : ''}}">
+          <text class="slot-letter">{{item.letter}}</text>
+          <text wx:if="{{showResult && !isCorrect && !item.letter && index < correctAnswer.length}}" class="hint-letter">{{correctAnswer[index]}}</text>
+          <text wx:if="{{hintUsed && index === userInput.length}}" class="hint-letter">{{hintLetter}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- Virtual Keyboard -->
+  <view class="keyboard-section">
+    <block wx:for="{{keyboard}}" wx:key="index">
+      <view class="keyboard-row">
+        <block wx:for="{{item}}" wx:key="index" wx:for-item="key">
+          <view class="key {{key === '⌫' || key === '✓' ? 'action-key' : 'letter-key'}}" data-key="{{key}}" bindtap="onKeyPress">
+            <text>{{key}}</text>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="actions-section">
+    <view class="hint-btn {{hintUsed ? 'disabled' : ''}}" bindtap="useHint">
+      <text class="hint-icon">💡</text>
+      <text class="hint-text">{{hintUsed ? '已使用' : '提示'}}</text>
+      <text class="hint-cost">-5分</text>
+    </view>
+
+    <view wx:if="{{showResult}}" class="next-btn" bindtap="nextQuestion">
+      <text>{{currentIndex + 1 >= totalCount ? '完成' : '下一题'}}</text>
+    </view>
+  </view>
+
+  <!-- Result Feedback -->
+  <view wx:if="{{showResult}}" class="result-overlay {{isCorrect ? 'correct' : 'wrong'}}">
+    <view class="result-content anim-fade-in-up">
+      <text class="result-icon">{{isCorrect ? '🎉' : '😅'}}</text>
+      <text class="result-text">{{isCorrect ? '拼写正确！' : '拼写错误'}}</text>
+      <text wx:if="{{!isCorrect}}" class="answer-text">正确答案: {{correctAnswer}}</text>
+    </view>
+  </view>
+
+  <!-- Confetti -->
+  <view class="confetti-container" wx:if="{{showConfetti}}">
+    <view wx:for="{{confettiPieces}}" wx:key="index" class="confetti-piece" style="left: {{item.left}}%; background: {{item.color}}; animation-delay: {{item.delay}}s; animation-duration: {{item.duration}}s;"></view>
+  </view>
+
+  <!-- Summary Overlay -->
+  <view class="summary-overlay" wx:if="{{showSummaryPanel}}">
+    <view class="summary-card anim-fade-in-up">
+      <text class="result-emoji">🎉</text>
+      <text class="result-title">拼写练习完成！</text>
+      <view class="result-stats">
+        <view class="result-stat">
+          <text class="stat-value">{{score}}</text>
+          <text class="stat-label">得分</text>
+        </view>
+        <view class="result-stat">
+          <text class="stat-value">{{accuracy}}%</text>
+          <text class="stat-label">正确率</text>
+        </view>
+        <view class="result-stat">
+          <text class="stat-value">{{totalCount}}</text>
+          <text class="stat-label">总题数</text>
+        </view>
+      </view>
+      <button class="btn-primary summary-btn" bindtap="goBack">返回首页</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,219 @@
+{
+  "$schema": "https://framework-1258016615.tcloudbaseapp.com/schema/cloudbase-cli/v1.0.json",
+  "envId": "cloud1-5gtbigx9fbaf5be1",
+  "region": "ap-shanghai",
+  "$version": "2.0",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    {
+      "name": "getUserInfo",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "getUserInfo/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "getDailyChallenge",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "getDailyChallenge/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "submitQuizAnswer",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "submitQuizAnswer/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "submitSpelling",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "submitSpelling/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "updateFlashcard",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "updateFlashcard/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "getWrongWords",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "getWrongWords/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "getStats",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "getStats/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "getVocabulary",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "getVocabulary/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "importVocabularyCollection",
+      "timeout": 20,
+      "envVariables": {},
+      "handler": "importVocabularyCollection/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 256,
+      "installDependency": true
+    },
+    {
+      "name": "listVocabularyCollections",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "listVocabularyCollections/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "setActiveVocabularyCollection",
+      "timeout": 10,
+      "envVariables": {},
+      "handler": "setActiveVocabularyCollection/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 128,
+      "installDependency": true
+    },
+    {
+      "name": "migrateVocabularyCollections",
+      "timeout": 20,
+      "envVariables": {},
+      "handler": "migrateVocabularyCollections/index.main",
+      "runtime": "Nodejs16.13",
+      "memorySize": 256,
+      "installDependency": true
+    }
+  ],
+  "databases": [
+    {
+      "collectionName": "users",
+      "description": "用户信息表",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "openid", "type": "string", "description": "微信OPENID" },
+        { "name": "nickName", "type": "string", "description": "昵称" },
+        { "name": "avatarUrl", "type": "string", "description": "头像URL" },
+        { "name": "totalScore", "type": "number", "description": "总积分" },
+        { "name": "currentStreak", "type": "number", "description": "当前连续天数" },
+        { "name": "maxStreak", "type": "number", "description": "最大连续天数" },
+        { "name": "totalWords", "type": "number", "description": "已学单词数" },
+        { "name": "masteredWords", "type": "number", "description": "已掌握单词数" },
+        { "name": "activeCollectionName", "type": "string", "description": "当前使用词库集合名" }
+      ]
+    },
+    {
+      "collectionName": "user_progress",
+      "description": "用户学习进度表",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "openid", "type": "string", "description": "用户OPENID" },
+        { "name": "wordId", "type": "string", "description": "单词ID" },
+        { "name": "correctCount", "type": "number", "description": "正确次数" },
+        { "name": "wrongCount", "type": "number", "description": "错误次数" },
+        { "name": "reviewCount", "type": "number", "description": "复习次数" },
+        { "name": "status", "type": "string", "description": "状态: learning/mastered" },
+        { "name": "nextReviewAt", "type": "string", "format": "date", "description": "下次复习时间" }
+      ]
+    },
+    {
+      "collectionName": "vocabulary",
+      "description": "词汇表",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "word", "type": "string", "description": "单词" },
+        { "name": "phonetic", "type": "string", "description": "音标" },
+        { "name": "meaning", "type": "string", "description": "中文释义" },
+        { "name": "example", "type": "string", "description": "例句" },
+        { "name": "translation", "type": "string", "description": "例句翻译" },
+        { "name": "difficulty", "type": "number", "description": "难度1-5" },
+        { "name": "category", "type": "string", "description": "分类: CET4/CET6/TOEFL/IELTS" },
+        { "name": "audioUrl", "type": "string", "description": "发音音频URL" },
+        { "name": "collectionName", "type": "string", "description": "词库集合名" }
+      ]
+    },
+    {
+      "collectionName": "vocabulary_collections",
+      "description": "词库集合元信息",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "collectionName", "type": "string", "description": "词库集合名" },
+        { "name": "displayName", "type": "string", "description": "展示名称" },
+        { "name": "ownerOpenid", "type": "string", "description": "创建者OPENID" },
+        { "name": "wordCount", "type": "number", "description": "单词数量" },
+        { "name": "isPublic", "type": "boolean", "description": "是否公开" }
+      ]
+    },
+    {
+      "collectionName": "wrong_words",
+      "description": "错词本",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "openid", "type": "string", "description": "用户OPENID" },
+        { "name": "wordId", "type": "string", "description": "单词ID" },
+        { "name": "collectionName", "type": "string", "description": "词库集合名" },
+        { "name": "wrongCount", "type": "number", "description": "错误次数" },
+        { "name": "lastWrongAt", "type": "string", "format": "date", "description": "最后错误时间" },
+        { "name": "isResolved", "type": "boolean", "description": "是否已掌握" }
+      ]
+    },
+    {
+      "collectionName": "daily_challenges",
+      "description": "每日挑战",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "openid", "type": "string", "description": "用户OPENID" },
+        { "name": "date", "type": "string", "description": "日期 YYYY-MM-DD" },
+        { "name": "collectionName", "type": "string", "description": "词库集合名" },
+        { "name": "newWords", "type": "number", "description": "今日新词数" },
+        { "name": "reviewWords", "type": "number", "description": "今日复习数" },
+        { "name": "correctCount", "type": "number", "description": "正确数" },
+        { "name": "totalCount", "type": "number", "description": "总题数" },
+        { "name": "score", "type": "number", "description": "得分" },
+        { "name": "isCompleted", "type": "boolean", "description": "是否完成" }
+      ]
+    },
+    {
+      "collectionName": "achievements",
+      "description": "成就表",
+      "attributes": [
+        { "name": "_id", "type": "string", "description": "文档ID" },
+        { "name": "openid", "type": "string", "description": "用户OPENID" },
+        { "name": "achievementId", "type": "string", "description": "成就ID" },
+        { "name": "name", "type": "string", "description": "成就名称" },
+        { "name": "description", "type": "string", "description": "描述" },
+        { "name": "icon", "type": "string", "description": "图标" },
+        { "name": "unlockedAt", "type": "string", "format": "date", "description": "解锁时间" }
+      ]
+    }
+  ]
+}

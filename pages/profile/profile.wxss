@@ -1,0 +1,333 @@
+/* pages/profile/profile.wxss */
+.page {
+  min-height: 100vh;
+  background: #F8F8F9;
+  padding-bottom: 32rpx;
+}
+
+/* Notice Banner */
+.notice-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+  padding: 24rpx 32rpx;
+  margin: 16rpx;
+  border-radius: 24rpx;
+  border-left: 8rpx solid #F59E0B;
+}
+
+.notice-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.notice-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.notice-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #92400E;
+}
+
+.notice-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #B45309;
+  line-height: 1.5;
+}
+
+/* User Section */
+.user-section {
+  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  padding: 64rpx 48rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  border-radius: 0 0 48rpx 48rpx;
+}
+
+.avatar-section {
+  position: relative;
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 64rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+  background: #FFFFFF;
+}
+
+.avatar-placeholder {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 64rpx;
+  border: 6rpx solid rgba(255, 255, 255, 0.3);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-emoji {
+  font-size: 64rpx;
+}
+
+.level-badge {
+  position: absolute;
+  bottom: -8rpx;
+  right: -8rpx;
+  background: #FFD700;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  border: 4rpx solid #FFFFFF;
+}
+
+.level-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.nickname {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 16rpx;
+}
+
+.streak-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: 32rpx;
+}
+
+.streak-icon {
+  font-size: 24rpx;
+}
+
+.streak-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+}
+
+/* Stats Section */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  padding: 48rpx 32rpx;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 32rpx 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.stat-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #8B5CF6;
+}
+
+.stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #71717A;
+}
+
+/* Achievements Section */
+.achievements-section {
+  padding: 0 32rpx 32rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.section-count {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #71717A;
+}
+
+.achievements-scroll {
+  white-space: nowrap;
+}
+
+.achievement-list {
+  display: inline-flex;
+  gap: 16rpx;
+}
+
+.achievement-item {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 24rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 120rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.achievement-icon {
+  font-size: 48rpx;
+}
+
+.achievement-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #18181B;
+  text-align: center;
+}
+
+.achievement-empty {
+  background: #F4F4F5;
+  border-radius: 32rpx;
+  padding: 48rpx 64rpx;
+  display: flex;
+  align-items: center;
+}
+
+.achievement-empty text {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #71717A;
+}
+
+/* Actions Section */
+.actions-section {
+  padding: 0 32rpx 32rpx;
+}
+
+.action-card {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 24rpx 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.action-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  background: #F4F4F5;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon {
+  font-size: 40rpx;
+}
+
+.action-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.action-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.action-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #71717A;
+}
+
+.action-arrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 48rpx;
+  font-weight: 300;
+  color: #C4C4CA;
+}
+
+/* Chart Section */
+.chart-section {
+  padding: 0 32rpx 32rpx;
+}
+
+.chart-bars {
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16rpx;
+  height: 240rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.chart-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.chart-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #8B5CF6 0%, #A78BFA 100%);
+  border-radius: 12rpx;
+  min-height: 8rpx;
+  transition: height 0.3s;
+}
+
+.chart-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 20rpx;
+  font-weight: 500;
+  color: #71717A;
+}

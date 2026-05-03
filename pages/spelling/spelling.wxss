@@ -1,0 +1,408 @@
+/* pages/spelling/spelling.wxss */
+.page {
+  min-height: 100vh;
+  background: #FFFFFF;
+  padding-bottom: 32rpx;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 48rpx;
+}
+
+.back-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background: #F4F4F5;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-btn text {
+  font-size: 48rpx;
+  color: #18181B;
+}
+
+.progress-info {
+  flex: 1;
+  text-align: center;
+}
+
+.progress-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #8B5CF6;
+}
+
+.score-badge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #FFD700;
+  padding: 8rpx 16rpx;
+  border-radius: 32rpx;
+}
+
+.score-icon {
+  font-size: 24rpx;
+}
+
+.score-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #18181B;
+}
+
+/* Progress Bar */
+.progress-section {
+  padding: 0 48rpx 32rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12rpx;
+  background: #E4E4E7;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #8B5CF6;
+  border-radius: 8rpx;
+  transition: width 0.3s;
+}
+
+/* Meaning Card */
+.meaning-card-section {
+  padding: 0 48rpx 48rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.meaning-card {
+  width: 560rpx;
+  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  border-radius: 48rpx;
+  padding: 40rpx 64rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.meaning-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.phonetic-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.phonetic-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Letter Slots */
+.slots-section {
+  padding: 0 48rpx 32rpx;
+}
+
+.slots-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.letter-slot {
+  width: 72rpx;
+  height: 88rpx;
+  background: #F4F4F5;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.letter-slot.filled {
+  background: #8B5CF6;
+}
+
+.letter-slot.correct {
+  background: #14B8A6;
+}
+
+.letter-slot.wrong {
+  background: #F472B6;
+}
+
+.slot-letter {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.hint-letter {
+  position: absolute;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Keyboard */
+.keyboard-section {
+  padding: 0 48rpx 16rpx;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.key {
+  min-width: 56rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.key text {
+  font-family: 'Inter', sans-serif;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.letter-key {
+  background: #F4F4F5;
+  flex: 1;
+}
+
+.letter-key text {
+  color: #18181B;
+}
+
+.action-key {
+  background: #E4E4E7;
+  min-width: 80rpx;
+}
+
+.action-key text {
+  color: #71717A;
+  font-size: 24rpx;
+}
+
+/* Actions */
+.actions-section {
+  padding: 0 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.hint-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  border-radius: 48rpx;
+  padding: 24rpx;
+  transition: all 0.3s;
+}
+
+.hint-btn.disabled {
+  background: #E4E4E7;
+  opacity: 0.6;
+}
+
+.hint-icon {
+  font-size: 32rpx;
+}
+
+.hint-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #18181B;
+}
+
+.hint-cost {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: rgba(24, 24, 27, 0.6);
+}
+
+.next-btn {
+  height: 96rpx;
+  background: #8B5CF6;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.next-btn text {
+  font-family: 'Inter', sans-serif;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* Result Overlay */
+.result-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.result-overlay.correct {
+  background: rgba(20, 184, 166, 0.9);
+}
+
+.result-overlay.wrong {
+  background: rgba(244, 114, 182, 0.9);
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+  padding: 48rpx;
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  margin: 0 48rpx;
+}
+
+.result-icon {
+  font-size: 80rpx;
+}
+
+.result-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.answer-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #71717A;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 4rpx;
+  animation: confetti-fall 2s ease-in forwards;
+}
+
+/* Summary Overlay */
+.summary-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+}
+
+.summary-card {
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 64rpx 48rpx;
+  text-align: center;
+  width: 560rpx;
+}
+
+.result-emoji {
+  font-size: 80rpx;
+}
+
+.result-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #18181B;
+  margin: 24rpx 0 40rpx;
+}
+
+.result-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 48rpx;
+}
+
+.result-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #8B5CF6;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #71717A;
+  margin-top: 8rpx;
+}
+
+.summary-btn {
+  width: 100%;
+}

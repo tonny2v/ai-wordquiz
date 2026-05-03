@@ -1,0 +1,249 @@
+// pages/flashcard/flashcard.js
+const { callFunction } = require('../../utils/cloud.js')
+const audioManager = require('../../utils/audio.js')
+
+Page({
+  data: {
+    openid: '',
+    words: [],
+    currentIndex: 0,
+    totalCount: 0,
+    currentWord: {},
+    showFront: true,
+    swipeDirection: '',
+    knownCount: 0,
+    unknownCount: 0,
+    isAnimating: false
+  },
+
+  onLoad() {
+    this.getUserInfo()
+    this.loadReviewWords()
+  },
+
+  // Get user info
+  async getUserInfo() {
+    try {
+      const res = await callFunction('getUserInfo', {})
+      this.setData({ openid: res.openid })
+    } catch (err) {
+      console.error('Get user info failed', err)
+      this.setData({ openid: 'demo_user' })
+    }
+  },
+
+  // Load review words
+  async loadReviewWords() {
+    try {
+      wx.showLoading({ title: 'Loading...' })
+
+      const res = await callFunction('getVocabulary', {
+        keyword: '',
+        category: '',
+        difficulty: '',
+        page: 1,
+        limit: 30
+      })
+
+      const words = res.list.slice(0, 15)
+
+      this.setData({
+        words,
+        totalCount: words.length
+      })
+
+      if (words.length > 0) {
+        this.loadCurrentWord()
+      }
+
+      wx.hideLoading()
+    } catch (err) {
+      console.error('Load review words failed', err)
+      wx.hideLoading()
+
+      // Demo data
+      const mockWords = [
+        {
+          _id: 'mock1',
+          word: 'adventure',
+          meaning: '冒险',
+          phonetic: '/ad-ven-ture/',
+          example: 'Life is a great adventure',
+          translation: '生活是伟大的冒险'
+        },
+        {
+          _id: 'mock2',
+          word: 'brave',
+          meaning: '勇敢',
+          phonetic: '/breyv/',
+          example: 'Be brave',
+          translation: '要勇敢'
+        },
+        {
+          _id: 'mock3',
+          word: 'courage',
+          meaning: '勇气',
+          phonetic: '/kur-ij/',
+          example: 'Keep going',
+          translation: '继续前进'
+        }
+      ]
+
+      this.setData({
+        words: mockWords,
+        totalCount: mockWords.length
+      })
+
+      this.loadCurrentWord()
+
+      wx.showToast({
+        title: 'Demo Data',
+        icon: 'none',
+        duration: 1500
+      })
+    }
+  },
+
+  // Load current card
+  loadCurrentWord() {
+    const word = this.data.words[this.data.currentIndex]
+    this.setData({
+      currentWord: word,
+      showFront: true
+    })
+  },
+
+  // Flip card
+  flipCard() {
+    if (this.data.isAnimating) return
+
+    audioManager.play('click')
+
+    this.setData({
+      showFront: !this.data.showFront
+    })
+  },
+
+  // Swipe card
+  onSwipe(e) {
+    if (this.data.isAnimating) return
+
+    const { direction } = e.detail
+
+    if (direction === 'left') {
+      this.markUnknown()
+    } else if (direction === 'right') {
+      this.markKnown()
+    }
+  },
+
+  // Mark as known
+  async markKnown() {
+    if (this.data.isAnimating) return
+
+    this.setData({ isAnimating: true })
+
+    try {
+      await callFunction('updateFlashcard', {
+        openid: this.data.openid,
+        wordId: this.data.currentWord._id,
+        status: 'known'
+      })
+
+      audioManager.play('correct')
+      wx.vibrateShort({ type: 'light' })
+
+      this.setData({
+        knownCount: this.data.knownCount + 1,
+        isAnimating: false
+      })
+
+      this.nextCard()
+    } catch (err) {
+      console.error('Mark known failed', err)
+
+      // Demo mode - still proceed
+      this.setData({
+        knownCount: this.data.knownCount + 1,
+        isAnimating: false
+      })
+      this.nextCard()
+    }
+  },
+
+  // Mark as unknown
+  async markUnknown() {
+    if (this.data.isAnimating) return
+
+    this.setData({ isAnimating: true })
+
+    try {
+      await callFunction('updateFlashcard', {
+        openid: this.data.openid,
+        wordId: this.data.currentWord._id,
+        status: 'unknown'
+      })
+
+      audioManager.play('wrong')
+      wx.vibrateShort({ type: 'heavy' })
+
+      this.setData({
+        unknownCount: this.data.unknownCount + 1,
+        isAnimating: false
+      })
+
+      this.nextCard()
+    } catch (err) {
+      console.error('Mark unknown failed', err)
+
+      // Demo mode - still proceed
+      this.setData({
+        unknownCount: this.data.unknownCount + 1,
+        isAnimating: false
+      })
+      this.nextCard()
+    }
+  },
+
+  // Next card
+  nextCard() {
+    if (this.data.currentIndex + 1 >= this.data.totalCount) {
+      this.showSummary()
+    } else {
+      this.setData({ swipeDirection: 'right' })
+
+      setTimeout(() => {
+        this.setData({
+          currentIndex: this.data.currentIndex + 1,
+          swipeDirection: ''
+        })
+        this.loadCurrentWord()
+      }, 300)
+    }
+  },
+
+  // Show summary
+  showSummary() {
+    wx.showModal({
+      title: 'Review Complete!',
+      content: `Known: ${this.data.knownCount}\nUnknown: ${this.data.unknownCount}\nTotal: ${this.data.totalCount}`,
+      showCancel: false,
+      confirmText: 'Back',
+      success: () => {
+        wx.navigateBack()
+      }
+    })
+  },
+
+  // Go back
+  goBack() {
+    wx.navigateBack()
+  },
+
+  onShareAppMessage() {
+    return {
+      title: 'Word Quiz - Flashcard Review',
+      path: '/pages/flashcard/flashcard'
+    }
+  }
+})

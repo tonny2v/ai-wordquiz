@@ -1,0 +1,284 @@
+/* pages/wrong-words/wrong-words.wxss */
+.page {
+  min-height: 100vh;
+  background: #FFFFFF;
+  padding-bottom: 160rpx;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 48rpx;
+  gap: 16rpx;
+}
+
+.back-btn {
+  width: 72rpx;
+  height: 72rpx;
+  background: #F4F4F5;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-btn text {
+  font-size: 48rpx;
+  color: #18181B;
+}
+
+.title-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #71717A;
+}
+
+/* Search */
+.search-section {
+  padding: 0 48rpx 24rpx;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: #F4F4F5;
+  border-radius: 48rpx;
+  padding: 16rpx 32rpx;
+}
+
+.search-icon {
+  font-size: 28rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-size: 26rpx;
+  font-weight: 400;
+  color: #18181B;
+}
+
+/* Word List */
+.words-section {
+  padding: 0 48rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  gap: 16rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+}
+
+.empty-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.empty-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #71717A;
+}
+
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.word-card {
+  background: #F4F4F5;
+  border-radius: 32rpx;
+  padding: 24rpx;
+  transition: all 0.3s;
+}
+
+.word-card:active {
+  transform: scale(0.98);
+  background: #EDEDEF;
+}
+
+.word-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.word-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.word-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #18181B;
+}
+
+.word-meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.phonetic-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #71717A;
+}
+
+.difficulty-badge {
+  background: #E4E4E7;
+  padding: 4rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.difficulty-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 18rpx;
+  font-weight: 500;
+  color: #71717A;
+}
+
+.remove-btn {
+  width: 56rpx;
+  height: 56rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-btn text {
+  font-size: 32rpx;
+  color: #F472B6;
+}
+
+.word-meaning {
+  padding: 16rpx 0;
+  border-top: 1rpx solid #E4E4E7;
+  border-bottom: 1rpx solid #E4E4E7;
+  margin-bottom: 12rpx;
+}
+
+.meaning-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #18181B;
+}
+
+.word-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wrong-count {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.wrong-icon {
+  font-size: 24rpx;
+  color: #F472B6;
+}
+
+.wrong-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #F472B6;
+}
+
+.last-wrong {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #A1A1AA;
+}
+
+.loading, .no-more {
+  padding: 48rpx 0;
+  text-align: center;
+}
+
+.loading text, .no-more text {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  font-weight: 400;
+  color: #71717A;
+}
+
+/* Review Section */
+.review-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  padding: 24rpx 48rpx;
+  border-top: 1rpx solid #E4E4E7;
+}
+
+.review-btn {
+  height: 96rpx;
+  background: #8B5CF6;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.review-btn.disabled {
+  background: #E4E4E7;
+}
+
+.review-icon {
+  font-size: 32rpx;
+}
+
+.review-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.review-btn.disabled .review-text {
+  color: #A1A1AA;
+}

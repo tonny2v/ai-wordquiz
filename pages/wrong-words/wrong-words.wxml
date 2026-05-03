@@ -1,0 +1,81 @@
+<!--pages/wrong-words/wrong-words.wxml-->
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text>‹</text>
+    </view>
+    <view class="title-section">
+      <text class="title">错词本</text>
+      <text class="subtitle">{{total}} 个单词待复习</text>
+    </view>
+  </view>
+
+  <!-- Search Bar -->
+  <view class="search-section">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索单词..." value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" />
+    </view>
+  </view>
+
+  <!-- Word List -->
+  <view class="words-section">
+    <!-- Empty State -->
+    <view wx:if="{{wrongWords.length === 0 && !loading}}" class="empty-state">
+      <text class="empty-icon">🎉</text>
+      <text class="empty-title">太棒了！</text>
+      <text class="empty-desc">错词本已经清空了</text>
+    </view>
+
+    <!-- Word Cards -->
+    <view class="word-list">
+      <block wx:for="{{wrongWords}}" wx:key="_id">
+        <view class="word-card" data-word-id="{{item._id}}" data-index="{{index}}" bindtap="removeWrongWord">
+          <view class="word-header">
+            <view class="word-info">
+              <text class="word-text">{{item.word}}</text>
+              <view class="word-meta">
+                <text class="phonetic-text">{{item.phonetic}}</text>
+                <view class="difficulty-badge">
+                  <text class="difficulty-text">难度 {{item.difficulty}}</text>
+                </view>
+              </view>
+            </view>
+            <view class="remove-btn">
+              <text>✕</text>
+            </view>
+          </view>
+          <view class="word-meaning">
+            <text class="meaning-text">{{item.meaning}}</text>
+          </view>
+          <view class="word-footer">
+            <view class="wrong-count">
+              <text class="wrong-icon">✗</text>
+              <text class="wrong-text">错误 {{item.wrongCount}} 次</text>
+            </view>
+            <text class="last-wrong">点击移除</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- Loading -->
+    <view wx:if="{{loading}}" class="loading">
+      <text>加载中...</text>
+    </view>
+
+    <!-- No More -->
+    <view wx:if="{{!hasMore && wrongWords.length > 0}}" class="no-more">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <!-- Review Button -->
+  <view class="review-section">
+    <view class="review-btn {{wrongWords.length === 0 ? 'disabled' : ''}}" bindtap="startReview">
+      <text class="review-icon">📝</text>
+      <text class="review-text">开始复习</text>
+    </view>
+  </view>
+</view>

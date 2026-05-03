@@ -1,0 +1,131 @@
+<!--pages/profile/profile.wxml-->
+<view class="page">
+  <!-- User Info Section -->
+  <view class="user-section">
+    <view class="avatar-section">
+      <view wx:if="{{!userInfo.avatarUrl}}" class="avatar-placeholder">
+        <text class="avatar-emoji">😊</text>
+      </view>
+      <image wx:else class="avatar" src="{{userInfo.avatarUrl}}"></image>
+      <view class="level-badge">
+        <text class="level-text">LV{{userLevel}}</text>
+      </view>
+    </view>
+    <text class="nickname">{{userInfo.nickname || '学习者'}}</text>
+    <view class="streak-info">
+      <text class="streak-icon">🔥</text>
+      <text class="streak-text">连续学习 {{stats.currentStreak}} 天</text>
+    </view>
+  </view>
+
+  <!-- Stats Grid -->
+  <view class="stats-section">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.totalWords}}</text>
+      <text class="stat-label">已学单词</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.masteredWords}}</text>
+      <text class="stat-label">已掌握</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.learningWords}}</text>
+      <text class="stat-label">学习中</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.wrongWords}}</text>
+      <text class="stat-label">错词</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.accuracy}}%</text>
+      <text class="stat-label">正确率</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.learningDays}}</text>
+      <text class="stat-label">学习天数</text>
+    </view>
+  </view>
+
+  <!-- Achievements Section -->
+  <view class="achievements-section">
+    <view class="section-header">
+      <text class="section-title">我的成就</text>
+      <text class="section-count">{{achievements.length}}/{{stats.totalScore >= 1000 ? 8 : 0}}</text>
+    </view>
+    <scroll-view class="achievements-scroll" scroll-x>
+      <view class="achievement-list">
+        <block wx:for="{{achievements}}" wx:key="_id">
+          <view class="achievement-item">
+            <text class="achievement-icon">{{item.icon}}</text>
+            <text class="achievement-name">{{item.name}}</text>
+          </view>
+        </block>
+        <view wx:if="{{achievements.length === 0}}" class="achievement-empty">
+          <text>暂无成就，继续加油！</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="actions-section">
+    <view class="action-card" bindtap="goToWrongWords">
+      <view class="action-icon-wrap">
+        <text class="action-icon">📝</text>
+      </view>
+      <view class="action-info">
+        <text class="action-title">错词本</text>
+        <text class="action-desc">{{stats.wrongWords}} 个单词待复习</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+
+    <view class="action-card" bindtap="goToAchievements">
+      <view class="action-icon-wrap">
+        <text class="action-icon">🏆</text>
+      </view>
+      <view class="action-info">
+        <text class="action-title">成就墙</text>
+        <text class="action-desc">查看所有成就</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+
+    <view class="action-card" bindtap="goToCollections">
+      <view class="action-icon-wrap">
+        <text class="action-icon">📚</text>
+      </view>
+      <view class="action-info">
+        <text class="action-title">词库管理</text>
+        <text class="action-desc">当前: {{activeCollectionName}}</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+
+    <view class="action-card" bindtap="goToStoryVocab">
+      <view class="action-icon-wrap">
+        <text class="action-icon">🧠</text>
+      </view>
+      <view class="action-info">
+        <text class="action-title">故事词库生成</text>
+        <text class="action-desc">从英文故事生成词表</text>
+      </view>
+      <text class="action-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- Learning Chart -->
+  <view class="chart-section">
+    <view class="section-header">
+      <text class="section-title">最近7天学习</text>
+    </view>
+    <view class="chart-bars">
+      <block wx:for="{{recent7Days}}" wx:key="date">
+        <view class="chart-bar-item">
+          <view class="chart-bar" style="height: {{item.words > 0 ? (item.words / 20) * 100 : 4}}%;"></view>
+          <text class="chart-label">{{item.date.slice(5)}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,90 @@
+<view class="page">
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">输入故事</text>
+    </view>
+
+    <input
+      class="input"
+      password
+      placeholder="Qwen API Key（仅本地使用）"
+      value="{{apiKey}}"
+      bindinput="onApiKeyInput"
+    />
+
+    <input
+      class="input"
+      placeholder="Base URL"
+      value="{{baseUrl}}"
+      bindinput="onBaseUrlInput"
+    />
+
+    <input
+      class="input"
+      placeholder="Model，例如 qwen-plus"
+      value="{{model}}"
+      bindinput="onModelInput"
+    />
+
+    <view class="switch-row">
+      <text class="switch-label">在本机保存 API Key</text>
+      <switch color="#14B8A6" checked="{{rememberKey}}" bindchange="onRememberKeyChange" />
+    </view>
+
+    <input
+      class="input"
+      placeholder="词库名称，例如 story-alice"
+      value="{{collectionName}}"
+      bindinput="onCollectionNameInput"
+    />
+
+    <input
+      class="input"
+      type="number"
+      placeholder="生成词数（10-80）"
+      value="{{wordCount}}"
+      bindinput="onWordCountInput"
+    />
+
+    <textarea
+      class="textarea prompt"
+      placeholder="额外要求（可选），例如：仅提取 4000 词以上，或 TOEFL 学术词汇优先"
+      value="{{extraPrompt}}"
+      bindinput="onExtraPromptInput"
+    />
+
+    <textarea
+      class="textarea"
+      auto-height="true"
+      placeholder="粘贴完整英文故事/段落（越丰富越好，适合提取高阶词汇）"
+      value="{{storyText}}"
+      maxlength="4000"
+      bindinput="onStoryTextInput"
+    />
+
+    <button class="generate-btn" loading="{{generating}}" bindtap="generateWords">AI 生成词汇</button>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">生成结果</text>
+    </view>
+
+    <textarea
+      class="textarea result"
+      placeholder="生成后会显示可导入 JSON"
+      value="{{generatedJson}}"
+      bindinput="onGeneratedJsonInput"
+    />
+    <text class="hint">有效 JSON 示例：</text>
+    <text class="hint">{ "collections": [ { "collectionName": "toefl-story", "words": [ { "word": "meticulous", "meaning": "一丝不苟的" } ] } ] }</text>
+
+    <view class="switch-row">
+      <text class="switch-label">覆盖同名词库</text>
+      <switch color="#8B5CF6" checked="{{overwrite}}" bindchange="onOverwriteChange" />
+    </view>
+
+    <button class="import-btn" loading="{{importing}}" bindtap="importGenerated">导入为当前词库</button>
+    <text class="hint">AI 模式在小程序端直连你填写的 Base URL；请仅在可信设备使用。</text>
+  </view>
+</view>

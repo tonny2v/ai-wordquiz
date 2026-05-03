@@ -1,0 +1,9 @@
+{
+  "name": "wordquiz-cloudfunctions",
+  "version": "1.0.0",
+  "description": "Word Quiz CloudBase Cloud Functions",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,30 @@
+{"_id":"word_001","word":"adventure","meaning":"n. 冒险，奇遇","phonetic":"/ədˈventʃər/","example":"Life is an adventure.","translation":"生活是一场冒险。","category":"life","difficulty":2,"isActive":true}
+{"_id":"word_002","word":"brave","meaning":"adj. 勇敢的","phonetic":"/breɪv/","example":"Be brave and face your fears.","translation":"要勇敢面对你的恐惧。","category":"character","difficulty":1,"isActive":true}
+{"_id":"word_003","word":"courage","meaning":"n. 勇气，胆量","phonetic":"/ˈkʌrɪdʒ/","example":"Don't lose your courage.","translation":"不要失去勇气。","category":"character","difficulty":1,"isActive":true}
+{"_id":"word_004","word":"determine","meaning":"v. 决定，确定","phonetic":"/dɪˈtɜːmɪn/","example":"Hard work determines success.","translation":"努力决定成功。","category":"action","difficulty":2,"isActive":true}
+{"_id":"word_005","word":"excellent","meaning":"adj. 优秀的，杰出的","phonetic":"/ˈeksələnt/","example":"She is an excellent student.","translation":"她是一个优秀的学生。","category":"quality","difficulty":1,"isActive":true}
+{"_id":"word_006","word":"fantastic","meaning":"adj. 极好的，极出色的","phonetic":"/fænˈtæstɪk/","example":"You did a fantastic job!","translation":"你做得太棒了！","category":"quality","difficulty":2,"isActive":true}
+{"_id":"word_007","word":"generous","meaning":"adj. 慷慨的，大方的","phonetic":"/ˈdʒenərəs/","example":"Thank you for your generous help.","translation":"感谢你慷慨的帮助。","category":"character","difficulty":3,"isActive":true}
+{"_id":"word_008","word":"honest","meaning":"adj. 诚实的，正直的","phonetic":"/ˈɒnɪst/","example":"Be honest with yourself.","translation":"对自己要诚实。","category":"character","difficulty":1,"isActive":true}
+{"_id":"word_009","word":"imagine","meaning":"v. 想象，设想","phonetic":"/ɪˈmædʒɪn/","example":"Can you imagine the future?","translation":"你能想象未来吗？","category":"mind","difficulty":2,"isActive":true}
+{"_id":"word_010","word":"journey","meaning":"n. 旅程，旅行","phonetic":"/ˈdʒɜːni/","example":"Life is a journey, not a destination.","translation":"生活是旅程，不是终点。","category":"life","difficulty":2,"isActive":true}
+{"_id":"word_011","word":"knowledge","meaning":"n. 知识，学问","phonetic":"/ˈnɒlɪdʒ/","example":"Knowledge is power.","translation":"知识就是力量。","category":"mind","difficulty":1,"isActive":true}
+{"_id":"word_012","word":"laugh","meaning":"v. 笑，大笑","phonetic":"/læf/","example":"Laugh more every day.","translation":"每天多笑一笑。","category":"emotion","difficulty":1,"isActive":true}
+{"_id":"word_013","word":"motivate","meaning":"v. 激励，激发","phonetic":"/ˈmoʊtɪveɪt/","example":"Music motivates me to study.","translation":"音乐激励我学习。","category":"action","difficulty":2,"isActive":true}
+{"_id":"word_014","word":"notice","meaning":"v. 注意，注意到","phonetic":"/ˈnoʊtɪs/","example":"Did you notice the change?","translation":"你注意到变化了吗？","category":"mind","difficulty":1,"isActive":true}
+{"_id":"word_015","word":"opportunity","meaning":"n. 机会，时机","phonetic":"/ˌɒpərˈtuːnəti/","example":"Every challenge is an opportunity.","translation":"每个挑战都是机会。","category":"life","difficulty":3,"isActive":true}
+{"_id":"word_016","word":"patience","meaning":"n. 耐心","phonetic":"/ˈpeɪʃəns/","example":"Patience is a virtue.","translation":"耐心是一种美德。","category":"character","difficulty":2,"isActive":true}
+{"_id":"word_017","word":"quality","meaning":"n. 质量，品质","phonetic":"/ˈkwɒləti/","example":"Quality over quantity.","translation":"质量重于数量。","category":"general","difficulty":2,"isActive":true}
+{"_id":"word_018","word":"resilience","meaning":"n. 韧性，适应力","phonetic":"/rɪˈzɪliəns/","example":"Resilience helps you succeed.","translation":"韧性助你成功。","category":"character","difficulty":4,"isActive":true}
+{"_id":"word_019","word":"successful","meaning":"adj. 成功的","phonetic":"/səkˈsesfl/","example":"Work hard to be successful.","translation":"努力工作以获得成功。","category":"life","difficulty":2,"isActive":true}
+{"_id":"word_020","word":"sincere","meaning":"adj. 真诚的，诚挚的","phonetic":"/sɪnˈsɪər/","example":"A sincere friend is precious.","translation":"真诚的朋友是珍贵的。","category":"character","difficulty":3,"isActive":true}
+{"_id":"word_021","word":"understand","meaning":"v. 理解，明白","phonetic":"/ˌʌndərˈstænd/","example":"I understand your feelings.","translation":"我理解你的感受。","category":"mind","difficulty":1,"isActive":true}
+{"_id":"word_022","word":"victory","meaning":"n. 胜利","phonetic":"/ˈvɪktəri/","example":"Never give up on victory.","translation":"永不放弃胜利。","category":"life","difficulty":2,"isActive":true}
+{"_id":"word_023","word":"wisdom","meaning":"n. 智慧","phonetic":"/ˈwɪzdəm/","example":"Wisdom comes from experience.","translation":"智慧来自经验。","category":"mind","difficulty":2,"isActive":true}
+{"_id":"word_024","word":"wonderful","meaning":"adj. 精彩的，极好的","phonetic":"/ˈwʌndərfəl/","example":"Have a wonderful day!","translation":"祝你有个美好的一天！","category":"quality","difficulty":2,"isActive":true}
+{"_id":"word_025","word":"enthusiastic","meaning":"adj. 热情的，充满活力的","phonetic":"/ɪnˈθuːziˈæstɪk/","example":"Be enthusiastic about learning.","translation":"对学习要充满热情。","category":"emotion","difficulty":3,"isActive":true}
+{"_id":"word_026","word":"believe","meaning":"v. 相信，信任","phonetic":"/bɪˈliːv/","example":"Believe in yourself.","translation":"相信自己。","category":"mind","difficulty":1,"isActive":true}
+{"_id":"word_027","word":"confident","meaning":"adj. 自信的","phonetic":"/ˈkɒnfɪdənt/","example":"Be confident in your abilities.","translation":"对你的能力要自信。","category":"character","difficulty":2,"isActive":true}
+{"_id":"word_028","word":"dedicated","meaning":"adj. 奉献的，敬业的","phonetic":"/ˈdedɪkeɪtɪd/","example":"A dedicated student achieves goals.","translation":"专注的学生能实现目标。","category":"character","difficulty":3,"isActive":true}
+{"_id":"word_029","word":"examine","meaning":"v. 检查，测试","phonetic":"/ɪɡˈzæmɪn/","example":"Examine your mistakes carefully.","translation":"仔细检查你的错误。","category":"action","difficulty":2,"isActive":true}
+{"_id":"word_030","word":"field","meaning":"n. 领域，田野","phonetic":"/fiːld/","example":"The field of study is vast.","translation":"学习领域很广阔。","category":"general","difficulty":1,"isActive":true}

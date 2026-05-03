@@ -1,0 +1,99 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="header-left">
+      <text class="title">Word Quiz</text>
+      <text class="subtitle">每日单词挑战</text>
+    </view>
+    <view class="level-badge">
+      <text class="level-icon">🔥</text>
+      <text class="level-text">连续 {{streak}} 天</text>
+    </view>
+  </view>
+
+  <!-- Daily Challenge Card -->
+  <view class="challenge-card" bindtap="goToDaily">
+    <view class="challenge-header">
+      <text class="challenge-title">今日挑战</text>
+      <view class="streak-badge">
+        <text class="streak-icon">🔥</text>
+        <text class="streak-text">连续 {{streak}} 天</text>
+      </view>
+    </view>
+    <view class="challenge-stats">
+      <view class="stat">
+        <text class="stat-value">{{dailyStats.newWords}}</text>
+        <text class="stat-label">今日新词</text>
+      </view>
+      <view class="stat">
+        <text class="stat-value">{{dailyStats.accuracy}}%</text>
+        <text class="stat-label">正确率</text>
+      </view>
+    </view>
+    <view class="challenge-hint">
+      <text>点击开始今日挑战 →</text>
+    </view>
+  </view>
+
+  <!-- Game Modes -->
+  <view class="games-section">
+    <text class="section-title">游戏模式</text>
+    <view class="games-grid">
+      <!-- Quiz Mode -->
+      <view class="game-card" bindtap="goToQuiz">
+        <view class="game-icon quiz-icon">
+          <text>📝</text>
+        </view>
+        <view class="game-content">
+          <text class="game-title">选择题</text>
+          <text class="game-desc">4选1，快速测试词汇量</text>
+        </view>
+        <text class="game-arrow">→</text>
+      </view>
+
+      <!-- Spelling Mode -->
+      <view class="game-card" bindtap="goToSpelling">
+        <view class="game-icon spelling-icon">
+          <text>✏️</text>
+        </view>
+        <view class="game-content">
+          <text class="game-title">拼写游戏</text>
+          <text class="game-desc">填写字母，掌握单词拼写</text>
+        </view>
+        <text class="game-arrow">→</text>
+      </view>
+
+      <!-- Flashcard Mode -->
+      <view class="game-card" bindtap="goToFlashcard">
+        <view class="game-icon flashcard-icon">
+          <text>🎴</text>
+        </view>
+        <view class="game-content">
+          <text class="game-title">闪卡复习</text>
+          <text class="game-desc">左右滑动，快速记忆单词</text>
+        </view>
+        <text class="game-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Stats -->
+  <view class="quick-stats">
+    <text class="section-title">学习概览</text>
+    <view class="stats-row">
+      <view class="mini-stat">
+        <text class="mini-stat-value">{{userStats.totalWords}}</text>
+        <text class="mini-stat-label">已学单词</text>
+      </view>
+      <view class="mini-stat">
+        <text class="mini-stat-value">{{userStats.masteredWords}}</text>
+        <text class="mini-stat-label">已掌握</text>
+      </view>
+      <view class="mini-stat">
+        <text class="mini-stat-value">{{userStats.wrongWords}}</text>
+        <text class="mini-stat-label">错词待复习</text>
+      </view>
+    </view>
+  </view>
+</view>

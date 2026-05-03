@@ -1,0 +1,140 @@
+.page {
+  min-height: 100vh;
+  background: #f8f8f9;
+  padding: 24rpx;
+}
+
+.section {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.active-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  color: #8b5cf6;
+  background: #f3f0ff;
+  border-radius: 20rpx;
+  padding: 6rpx 14rpx;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.collection-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid #ececf0;
+  border-radius: 20rpx;
+  padding: 18rpx 20rpx;
+}
+
+.collection-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.collection-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #18181b;
+}
+
+.collection-meta {
+  font-family: 'Inter', sans-serif;
+  font-size: 22rpx;
+  color: #71717a;
+}
+
+.collection-status {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  color: #8b5cf6;
+}
+
+.collection-status.is-active {
+  color: #14b8a6;
+  font-weight: 600;
+}
+
+.empty-text {
+  text-align: center;
+  color: #71717a;
+  font-size: 24rpx;
+  padding: 20rpx 0;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 2rpx solid #e4e4e7;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+.input {
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 16rpx;
+}
+
+.textarea {
+  min-height: 260rpx;
+  line-height: 1.5;
+  padding: 16rpx;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.switch-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 24rpx;
+  color: #18181b;
+}
+
+.import-btn {
+  background: #8b5cf6;
+  color: #fff;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.hint {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #71717a;
+}

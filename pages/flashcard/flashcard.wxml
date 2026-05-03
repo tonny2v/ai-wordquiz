@@ -1,0 +1,113 @@
+<!--pages/flashcard/flashcard.wxml-->
+<view class="page">
+  <!-- Header -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text>‹</text>
+    </view>
+    <view class="progress-info">
+      <text class="progress-text">{{currentIndex + 1}}/{{totalCount}}</text>
+    </view>
+    <view class="stats-badge">
+      <text class="stats-text">✓{{knownCount}} ✗{{unknownCount}}</text>
+    </view>
+  </view>
+
+  <!-- Progress Bar -->
+  <view class="progress-section">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{(currentIndex + 1) / totalCount * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- Flashcard -->
+  <view class="card-section">
+    <view class="flashcard-container" animation="{{cardAnim}}" bindtouchstart="onTouchStart" catchtouchmove="onTouchMove" bindtouchend="onTouchEnd">
+      <view class="flashcard {{showFront ? '' : 'flipped'}}">
+        <!-- Front: Word -->
+        <view class="card-front">
+          <text class="word-text">{{currentWord.word}}</text>
+          <view class="word-meta">
+            <text class="phonetic-text">{{currentWord.phonetic}}</text>
+          </view>
+          <view class="tap-hint">
+            <text>点击卡片查看释义</text>
+          </view>
+        </view>
+
+        <!-- Back: Meaning -->
+        <view class="card-back">
+          <text class="meaning-text">{{currentWord.meaning}}</text>
+          <view class="example-section">
+            <text class="example-label">例句</text>
+            <text class="example-text">{{currentWord.example}}</text>
+            <text class="translation-text">{{currentWord.translation}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="actions-section">
+    <view class="action-btn unknown-btn" bindtap="markUnknown">
+      <text class="action-icon">✗</text>
+      <text class="action-text">不认识</text>
+      <view class="swipe-hint">
+        <text>右滑 →</text>
+      </view>
+    </view>
+
+    <view class="action-btn known-btn" bindtap="markKnown">
+      <text class="action-icon">✓</text>
+      <text class="action-text">认识</text>
+      <view class="swipe-hint">
+        <text>← 左滑</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Instructions -->
+  <view class="instructions">
+    <view class="instruction-item">
+      <text class="instruction-icon">👆</text>
+      <text class="instruction-text">点击卡片翻转</text>
+    </view>
+    <view class="instruction-item">
+      <text class="instruction-icon">👈</text>
+      <text class="instruction-text">左滑 = 不认识</text>
+    </view>
+    <view class="instruction-item">
+      <text class="instruction-icon">👉</text>
+      <text class="instruction-text">右滑 = 认识</text>
+    </view>
+  </view>
+
+  <!-- Confetti -->
+  <view class="confetti-container" wx:if="{{showConfetti}}">
+    <view wx:for="{{confettiPieces}}" wx:key="index" class="confetti-piece" style="left: {{item.left}}%; background: {{item.color}}; animation-delay: {{item.delay}}s; animation-duration: {{item.duration}}s;"></view>
+  </view>
+
+  <!-- Result Overlay -->
+  <view class="result-overlay" wx:if="{{showResultPanel}}">
+    <view class="result-card anim-fade-in-up">
+      <text class="result-emoji">🎉</text>
+      <text class="result-title">复习完成！</text>
+      <view class="result-stats">
+        <view class="result-stat">
+          <text class="stat-value">{{knownCount}}</text>
+          <text class="stat-label">认识</text>
+        </view>
+        <view class="result-stat">
+          <text class="stat-value">{{unknownCount}}</text>
+          <text class="stat-label">不认识</text>
+        </view>
+        <view class="result-stat">
+          <text class="stat-value">{{accuracy}}%</text>
+          <text class="stat-label">掌握率</text>
+        </view>
+      </view>
+      <button class="btn-primary result-btn" bindtap="goBack">返回首页</button>
+    </view>
+  </view>
+</view>

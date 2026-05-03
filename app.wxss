@@ -1,0 +1,112 @@
+/* 全局样式 */
+page {
+  background-color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* 全局变量 */
+page {
+  --primary-purple: #8B5CF6;
+  --primary-teal: #14B8A6;
+  --primary-pink: #F472B6;
+  --primary-yellow: #FFD700;
+  --text-primary: #18181B;
+  --text-secondary: #71717A;
+  --text-tertiary: #A1A1AA;
+  --bg-card: #F4F4F5;
+  --bg-elevated: #E4E4E7;
+  --border-radius: 24px;
+}
+
+/* 全局工具类 */
+.container {
+  padding: 0 24rpx;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius);
+  padding: 24rpx;
+}
+
+.btn-primary {
+  background: var(--primary-purple);
+  color: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+/* 全局动画 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-16rpx); }
+  40% { transform: translateX(16rpx); }
+  60% { transform: translateX(-10rpx); }
+  80% { transform: translateX(10rpx); }
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.15); }
+  50% { transform: scale(0.95); }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.anim-shake { animation: shake 0.4s ease-in-out; }
+.anim-bounce { animation: bounce 0.5s ease-in-out; }
+.anim-fade-in-up { animation: fadeInUp 0.4s ease-out both; }
+.anim-pulse { animation: pulse 0.3s ease-in-out; }
+
+/* 禁用默认的 tap 高亮 */
+button, view {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 自定义导航栏样式 */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--primary-purple);
+  padding-top: 44rpx;
+}

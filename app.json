@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/quiz/quiz",
+    "pages/spelling/spelling",
+    "pages/flashcard/flashcard",
+    "pages/profile/profile",
+    "pages/collections/collections",
+    "pages/story-vocab/story-vocab",
+    "pages/wrong-words/wrong-words"
+  ],
+  "window": {
+    "navigationBarTitleText": "单词大挑战",
+    "navigationBarBackgroundColor": "#8B5CF6",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFFFFF"
+  },
+  "tabBar": {
+    "color": "#71717A",
+    "selectedColor": "#8B5CF6",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icon-home.png",
+        "selectedIconPath": "assets/icon-home-active.png"
+      },
+      {
+        "pagePath": "pages/quiz/quiz",
+        "text": "练习",
+        "iconPath": "assets/icon-game.png",
+        "selectedIconPath": "assets/icon-game-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icon-profile.png",
+        "selectedIconPath": "assets/icon-profile-active.png"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,393 @@
+/* pages/flashcard/flashcard.wxss */
+.page {
+  min-height: 100vh;
+  background: #F5F7FA;
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: #FFFFFF;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.back-btn text {
+  font-size: 36rpx;
+  color: #333;
+}
+
+.progress-info {
+  flex: 1;
+  text-align: center;
+}
+
+.progress-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.stats-badge {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.stats-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Progress Bar */
+.progress-section {
+  padding: 0 24rpx 24rpx;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #E0E0E0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B5CF6, #6EA8F6);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* Flashcard */
+.card-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 32rpx;
+}
+
+.flashcard-container {
+  width: 100%;
+  max-width: 560rpx;
+  height: 560rpx;
+  perspective: 1200rpx;
+}
+
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 32rpx;
+  box-shadow: 0 16rpx 48rpx rgba(139, 92, 246, 0.15);
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Card Front */
+.card-front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  padding: 48rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #FBC02D 100%);
+  backface-visibility: hidden;
+}
+
+.word-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.word-meta {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.phonetic-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.tap-hint text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 20rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Card Back */
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  padding: 48rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #10B981 0%, #374151 100%);
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.meaning-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.example-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 24rpx;
+  border-radius: 24rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.example-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 18rpx;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.example-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #FFFFFF;
+  text-align: center;
+  font-style: italic;
+}
+
+.translation-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 20rpx;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+}
+
+/* Actions */
+.actions-section {
+  display: flex;
+  gap: 16rpx;
+  padding: 16rpx 32rpx 32rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  transition: all 0.2s;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+}
+
+.known-btn {
+  background: linear-gradient(135deg, #4CAF50, #45B049);
+}
+
+.unknown-btn {
+  background: linear-gradient(135deg, #FF8A80, #FF7261);
+}
+
+.action-icon {
+  font-size: 36rpx;
+}
+
+.action-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.swipe-hint {
+  display: flex;
+  align-items: center;
+}
+
+.swipe-hint text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Instructions */
+.instructions {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  padding: 0 32rpx 32rpx;
+}
+
+.instruction-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.instruction-icon {
+  font-size: 28rpx;
+}
+
+.instruction-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 18rpx;
+  font-weight: 500;
+  color: #71717A;
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2000;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 4rpx;
+  animation: confetti-fall 2s ease-in forwards;
+}
+
+/* Result Overlay */
+.result-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+}
+
+.result-card {
+  background: #FFFFFF;
+  border-radius: 48rpx;
+  padding: 64rpx 48rpx;
+  text-align: center;
+  width: 560rpx;
+}
+
+.result-emoji {
+  font-size: 80rpx;
+}
+
+.result-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #18181B;
+  margin: 24rpx 0 40rpx;
+}
+
+.result-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 48rpx;
+}
+
+.result-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #8B5CF6;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #71717A;
+  margin-top: 8rpx;
+}
+
+.result-btn {
+  width: 100%;
+}
