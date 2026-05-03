@@ -1,4 +1,15 @@
+# Environment & secrets
 .env
 .env.local
 .env.*.local
 utils/ai.local.js
+
+# OS
+.DS_Store
+
+# IDE
+.agent/
+.claude/
+
+# WeChat DevTools private config
+project.private.config.json
